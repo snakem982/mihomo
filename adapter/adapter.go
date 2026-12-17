@@ -380,7 +380,7 @@ func (p *Proxy) StatusTest(ctx context.Context, rawURL string) (status uint16, o
 			uCfg := tls.UConfig(tlsConfig)
 			uCfg.ServerName = serverName
 			uConn := tls.UClient(rawConn, uCfg, fingerprint)
-			if err := tls.BuildWebsocketHandshakeState(uConn); err != nil {
+			if err := tls.BuildWebsocketHandshakeState(uConn, uCfg); err != nil {
 				_ = rawConn.Close()
 				return nil, err
 			}
